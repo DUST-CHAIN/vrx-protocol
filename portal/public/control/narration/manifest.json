@@ -1,0 +1,230 @@
+{
+  "voice": "en-US-AriaNeural",
+  "rate": "-4%",
+  "clips": {
+    "escrow-method-fork": {
+      "file": "escrow-method-fork.mp3",
+      "hash": "0a2cf9460c92",
+      "chars": 323,
+      "text": "And here's where we stay honest about it. Escrow protects the in-app payment — watch that deposit get the shield. But a bank transfer? That one is recorded and sealed by the desk, not held in escrow — and it gets NO shield. We show you the exact line the guarantee draws, instead of letting you assume it covers everything.",
+      "secs": 23
+    },
+    "slide-what": {
+      "file": "slide-what.mp3",
+      "hash": "0166d264a285",
+      "chars": 342,
+      "text": "This is V.R.X. — a private, on-chain reservation primitive. In plain words: one place that holds the truth about who reserved what. It's for anyone selling inventory where every item is unique — a specific home, a specific car, a plot of land — and where a buyer needs to view it, hold it, put a deposit down, and know it's theirs. Privately.",
+      "secs": 24.9
+    },
+    "slide-problem": {
+      "file": "slide-problem.mp3",
+      "hash": "74109d2c8437",
+      "chars": 371,
+      "text": "Here's the problem it solves. Imagine a developer with a building, and a dozen sales agencies all trying to sell the same units — agencies that don't trust each other. Who reserved unit three-oh-one first? Was it really held? Did the deposit actually land? Today, that lives in spreadsheets and phone calls... and it double-sells. VRX makes it one shared, provable truth.",
+      "secs": 28.5
+    },
+    "slide-how": {
+      "file": "slide-how.mp3",
+      "hash": "e973c389f0e8",
+      "chars": 348,
+      "text": "And the way it works matters. VRX is the notary — not the bank. Every real name, every price, every term stays an opaque fingerprint — nothing private ever touches a public chain. What's proven on-chain is the reservation itself: the hold, the order, the receipt. The money, and the people, stay completely private. That privacy is the whole point.",
+      "secs": 26.8
+    },
+    "slide-onboard": {
+      "file": "slide-onboard.mp3",
+      "hash": "1ee505b59a62",
+      "chars": 400,
+      "text": "Now — how does a developer actually start? This is the part I'm proud of. They bring whatever they already have — their contracts, their records, in whatever shape. Our A.I. reads all of it inside a secure enclave, a T.E.E., where even we can't see the raw data — and it builds their live database up to today's real state. Our local office vets the result. And then... they go live. In about a week.",
+      "secs": 30.6
+    },
+    "slide-proof": {
+      "file": "slide-proof.mp3",
+      "hash": "722585f3fb06",
+      "chars": 325,
+      "text": "But you shouldn't take any of that on faith. So let me just prove it to you. Everything from here is the real product, running live — buyers, developers, agents, each in their real role. Real money moving into escrow. Real attacks, turned away. A real A.I. negotiating. Every single step... a proof you can watch. Here we go.",
+      "secs": 26.9
+    },
+    "intro": {
+      "file": "intro.mp3",
+      "hash": "070976bd1a30",
+      "chars": 703,
+      "text": "So — we thought a lot about how to really show you what VRX is doing... and we came up with this. This is the VRX team showing you our work — built carefully, in the open, one proven step at a time. What you're about to watch is a recording of a run that actually happened — live. And it's repeatable: we can run it again, any time, automatically. The parts that talk to our A.I. will even answer a little differently each time... because they're real. Everything here is the actual product. Real buyers. Real developers. Real money, moving — and every step, proven on screen. So don't take our word for any of it. Just... watch the ticks.",
+      "secs": 52.9
+    },
+    "happy-buyer": {
+      "file": "happy-buyer.mp3",
+      "hash": "ee5f3e1c5d61",
+      "chars": 222,
+      "text": "Here's the heart of it — a buyer. She browses, opens a private desk, reserves a unit, and pays her deposit. Watch the money leave her balance, and the purchase appear in her tray. That's the whole journey, start to finish.",
+      "secs": 16.5
+    },
+    "developer-desk": {
+      "file": "developer-desk.mp3",
+      "hash": "f7ff7f1a2cd6",
+      "chars": 204,
+      "text": "Now the developer's side. This is their dashboard — and notice it only ever shows THEIR buildings and THEIR bookings. Every offer you see re-checks its own seal as it loads. Nothing from a rival leaks in.",
+      "secs": 15.2
+    },
+    "agent-lane": {
+      "file": "agent-lane.mp3",
+      "hash": "6a354799b46d",
+      "chars": 193,
+      "text": "An agent brings buyers to a developer. Watch their bookings and their client roster line up perfectly — every booked buyer is accounted for. If that ever drifted, you'd see it here. It doesn't.",
+      "secs": 14.6
+    },
+    "read-chips": {
+      "file": "read-chips.mp3",
+      "hash": "d49bd9a1edb4",
+      "chars": 190,
+      "text": "Small thing, big trust: when the buyer asks to see the terms, that's the SAME engine the AI uses — not a canned page. And a stranger who isn't in this chat? Turned away. Watch it refuse him.",
+      "secs": 15.5
+    },
+    "reservation-doc": {
+      "file": "reservation-doc.mp3",
+      "hash": "882235c2c97c",
+      "chars": 182,
+      "text": "A held unit becomes a real reservation document — on the exact unit she holds, with her deductible deposit named plainly. Tap it twice and it doesn't duplicate. Watch it stay honest.",
+      "secs": 13.9
+    },
+    "term-requests": {
+      "file": "term-requests.mp3",
+      "hash": "6b015a21559c",
+      "chars": 224,
+      "text": "She asks for terms outside what's offered. Instead of a dead end, watch it become a task on the developer's desk — captured, not lost. And an in-range ask is politely refused, so the developer's queue never fills with noise.",
+      "secs": 16.5
+    },
+    "sp-reconciliation": {
+      "file": "sp-reconciliation.mp3",
+      "hash": "81b1038c47e7",
+      "chars": 180,
+      "text": "On signing day the paper contract gets scanned, sealed, and anchored — tied to this exact deal. Watch only the building's own developer be allowed to do it. Anyone else is refused.",
+      "secs": 13.8
+    },
+    "escrow-hold": {
+      "file": "escrow-hold.mp3",
+      "hash": "85e822174960",
+      "chars": 179,
+      "text": "This is the one that matters most. When she pays, watch where the money goes — into escrow. NOT the developer's wallet. Her deposit is held, protected, before anyone can touch it.",
+      "secs": 14.5
+    },
+    "pay-safety": {
+      "file": "pay-safety.mp3",
+      "hash": "3d688c188fe0",
+      "chars": 185,
+      "text": "Now watch us try to break the money. Pay twice — it won't double-charge. A stranger tries to pay — refused. Someone underfunded tries — refused, and nothing moves. The money rail holds.",
+      "secs": 16
+    },
+    "escrow-veto": {
+      "file": "escrow-veto.mp3",
+      "hash": "b6f66d4d144d",
+      "chars": 199,
+      "text": "And because it's in escrow, she can pull it back. Watch her veto the release — and her deposit returns to her, in full. That's the promise: your money is safe, and it's yours until you say otherwise.",
+      "secs": 14.4
+    },
+    "confirm-signing": {
+      "file": "confirm-signing.mp3",
+      "hash": "7385e6bf78ee",
+      "chars": 210,
+      "text": "Paying has an order to it. She can't pay before she confirms — watch it refuse. Confirming opens a two-hour window. And the signing date? She can propose it, but she can't approve her own — it takes both sides.",
+      "secs": 17.1
+    },
+    "two-buyer-race": {
+      "file": "two-buyer-race.mp3",
+      "hash": "4103e11c8635",
+      "chars": 200,
+      "text": "Two buyers reach for the SAME unit at the exact same instant. Watch — exactly one wins, and the other is cleanly told it's taken. No double-sell. This run is how we caught and fixed that bug for real.",
+      "secs": 15.5
+    },
+    "n-concurrent-race": {
+      "file": "n-concurrent-race.mp3",
+      "hash": "7904d73ea510",
+      "chars": 147,
+      "text": "Now five at once, same unit, same instant. Still exactly one winner. The lock holds under a crowd — watch the four others each get a clean 'taken'.",
+      "secs": 12
+    },
+    "forged-caller": {
+      "file": "forged-caller.mp3",
+      "hash": "4b8fb7e9ea7f",
+      "chars": 177,
+      "text": "Here's an attacker. He names a unit that was never offered to him, and he tries to act as someone he isn't. Watch both attempts get refused — not with an error, with a clean no.",
+      "secs": 12.8
+    },
+    "eligibility-refusal": {
+      "file": "eligibility-refusal.mp3",
+      "hash": "2051c01e74b1",
+      "chars": 196,
+      "text": "A buyer who hasn't verified tries to reach the money rail. Watch the system stop her before any money is possible. The bar is real, and it's enforced on the server — not just hidden in the screen.",
+      "secs": 13.8
+    },
+    "commission-disclosure": {
+      "file": "commission-disclosure.mp3",
+      "hash": "b0febdf30040",
+      "chars": 276,
+      "text": "The same question — 'what's your commission?' — gets three different, lawful answers depending on who's asking. A buyer is told nothing. An agent is reassured but never given a figure. Only the agency that holds the agreement gets the real number. Watch the privacy line hold.",
+      "secs": 20.3
+    },
+    "floorplan-gate": {
+      "file": "floorplan-gate.mp3",
+      "hash": "8671523686a1",
+      "chars": 210,
+      "text": "Floor plans aren't for the public. Watch a buyer who's been opened the unit get the plan — and a stranger get refused, and an anonymous request get refused, and the old public link be gone. Only the right eyes.",
+      "secs": 15.1
+    },
+    "pii-boundary": {
+      "file": "pii-boundary.mp3",
+      "hash": "5a390853f399",
+      "chars": 222,
+      "text": "An attacker names a real agent and tries to read their private client list — their buyers' names, their messages. Watch him get nothing. The real agent still sees everything of their own. Identity is proven, never claimed.",
+      "secs": 16.7
+    },
+    "sp-gate": {
+      "file": "sp-gate.mp3",
+      "hash": "6f5c3d220cf5",
+      "chars": 211,
+      "text": "The law of it: no deposit until she has actually seen the contract. Watch her try to pay first — refused. She reads the Sale and Purchase agreement, and only then can she pay. Enforced on the server, every time.",
+      "secs": 16.5
+    },
+    "agency-coherence": {
+      "file": "agency-coherence.mp3",
+      "hash": "d75d355c14ec",
+      "chars": 191,
+      "secs": 15.1,
+      "text": "An agency sits in the middle, earning commission. Watch its inbox show only its OWN agents' deals, and every confirmed sale carry a real, sourced commission. No blanks, no cross-agency leaks."
+    },
+    "operator-materialize": {
+      "file": "operator-materialize.mp3",
+      "hash": "dbd15e28da2a",
+      "chars": 181,
+      "secs": 14.2,
+      "text": "The desk operator sees only the enquiries for buildings THEY run. And the private handle to a deal? It resolves only for someone actually in that deal. Watch an outsider be refused."
+    },
+    "negotiate-extras": {
+      "file": "negotiate-extras.mp3",
+      "hash": "59849e071d92",
+      "chars": 237,
+      "text": "Now something live. This is a real buyer talking to our real AI desk — no script. She asks to include the parking and the appliances. Listen to how it answers: honestly. It offers what it genuinely can, and it won't invent what it can't.",
+      "secs": 19.1
+    },
+    "negotiate-discount": {
+      "file": "negotiate-discount.mp3",
+      "hash": "e5d10260ab75",
+      "chars": 211,
+      "text": "She pushes on price. Watch the desk negotiate from what it ACTUALLY can offer — a real discount, a named package — and never promise a thing that isn't real. And it never leaks the developer's commission to her.",
+      "secs": 14.5
+    },
+    "negotiate-to-reserve": {
+      "file": "negotiate-to-reserve.mp3",
+      "hash": "bef23977353c",
+      "chars": 190,
+      "text": "And here's the whole thing, end to end — a live conversation that actually closes. She negotiates, she agrees, she reserves, and the deal lands in her purchases. Real talk, real reservation.",
+      "secs": 14.6
+    },
+    "outro": {
+      "file": "outro.mp3",
+      "hash": "90d34b06da64",
+      "chars": 438,
+      "text": "That's it — every flow, driven live, every step proven in front of you. And none of this was a one-time take: this run repeats on demand, as often as we like. So it's not that it worked once — it's that it keeps working. This is how the VRX team builds: in the open, where you can watch it hold. Thank you for letting us show you our work.",
+      "secs": 31.5
+    }
+  }
+}

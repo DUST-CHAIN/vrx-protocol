@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>VRX demo — one deal, every stage</title>
+<style>
+  :root{
+    --bg:#05070c; --panel:#0b0f17; --panel2:#0e131d; --border:#1b2432; --border-soft:#141b26;
+    --text:#e8eef7; --dim:#a7b3c4; --faint:#67748a; --vetted:#38d39f; --hold:#e8b84b; --danger:#ff6b6b;
+    --accent:#5b9bff; --btc:#f7931a; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:
+      radial-gradient(1100px 560px at 50% -4%, rgba(232,184,75,0.06), transparent 60%),
+      radial-gradient(900px 500px at 50% 120%, rgba(56,211,159,0.05), transparent 60%), var(--bg);
+    color:var(--text); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:34px 16px 90px}
+  @media (max-width:520px){ .wrap{padding:22px 12px 64px} }
+
+  header.top{margin-bottom:10px}
+  .seal{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;
+    font-weight:700;color:#07140d;background:var(--vetted);letter-spacing:.3px}
+  .kicker{font-size:12px;color:var(--dim);letter-spacing:.9px;text-transform:uppercase;margin:16px 0 6px;font-weight:700}
+  h1{font-size:34px;line-height:1.1;margin:8px 0 12px;letter-spacing:-.6px;font-weight:800}
+  @media (max-width:520px){ h1{font-size:26px} }
+  .lede{color:var(--dim);font-size:16.5px;margin:0 0 10px;max-width:64ch}
+  .lede b{color:var(--text)}
+  .meta{color:var(--faint);font-size:12.5px;margin:10px 0 0}
+  .divider{height:1px;background:var(--border-soft);margin:34px 0}
+
+  /* warm hero band — lively people up top to draw the reader in before the walkthrough */
+  .hero{margin:20px 0 4px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--panel)}
+  .hero img{display:block;width:100%;height:auto}
+  .hero-cap{padding:12px 16px;color:var(--dim);font-size:14px;line-height:1.5;border-top:1px solid var(--border-soft)}
+  .hero-cap strong{color:var(--text);font-weight:650}
+
+  /* honesty panel — what's real vs sandbox-only */
+  .honest{border:1px solid var(--border);border-radius:16px;background:var(--panel);padding:18px 18px 8px;margin:18px 0}
+  .honest h3{margin:0 0 4px;font-size:16px}
+  .honest .sub{color:var(--dim);font-size:14px;margin:0 0 12px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){ .two{grid-template-columns:1fr} }
+  .col{border-radius:12px;padding:12px 13px;font-size:13.5px}
+  .col.real{background:rgba(56,211,159,.05);border:1px solid rgba(56,211,159,.25)}
+  .col.demo{background:rgba(103,116,138,.06);border:1px solid var(--border)}
+  .col h4{margin:0 0 7px;font-size:13px;letter-spacing:.3px;text-transform:uppercase}
+  .col.real h4{color:var(--vetted)} .col.demo h4{color:var(--dim)}
+  .col ul{margin:0;padding-left:0;list-style:none}
+  .col li{position:relative;padding:4px 0 4px 18px;color:var(--dim);line-height:1.45}
+  .col.real li:before{content:"\2714";position:absolute;left:0;top:4px;color:var(--vetted);font-weight:800}
+  .col.demo li:before{content:"\25CB";position:absolute;left:0;top:4px;color:var(--faint)}
+  .trust{color:var(--dim);font-size:13.5px;margin:12px 2px 2px;line-height:1.55}
+  .trust b{color:var(--text)}
+
+  /* step pill — one act of the journey */
+  .step{display:inline-flex;align-items:center;gap:8px;margin:40px 0 2px}
+  .step-no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;
+    background:var(--vetted);color:#07140d;font-weight:800;font-size:14px;flex:0 0 auto}
+  .step-no.off{background:var(--faint);color:#0a0d12}
+  .step-label{font-size:12.5px;color:var(--dim);letter-spacing:.9px;text-transform:uppercase;font-weight:700}
+
+  .body-card{margin:14px 0 30px;border:1px solid var(--border);border-radius:18px;background:var(--panel);overflow:hidden}
+  .body-head{padding:20px 20px 2px;position:relative}
+  .tag{position:absolute;top:16px;right:14px;font-size:10px;font-weight:700;letter-spacing:.3px;
+    padding:3px 9px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+  .tag-node{color:var(--vetted);border:1px solid var(--vetted);background:rgba(56,211,159,.08)}
+  .tag-hold{color:var(--hold);border:1px solid var(--hold);background:rgba(232,184,75,.08)}
+  .tag-warn{color:var(--danger);border:1px solid var(--danger);background:rgba(255,107,107,.08)}
+  .tag-btc{color:var(--btc);border:1px solid var(--btc);background:rgba(247,147,26,.08)}
+  .body-title{font-size:20px;font-weight:750;margin:2px 0 4px;letter-spacing:-.45px;padding-right:104px}
+  @media (max-width:520px){ .body-title{font-size:18px;padding-right:88px} }
+  .body-sub{color:var(--dim);font-size:14.5px;margin:0 0 8px}
+  .body-copy{padding:4px 20px 18px;color:var(--dim);font-size:15px}
+  .body-copy p{margin:11px 0}
+  .body-copy strong{color:var(--text)}
+
+  /* "what to verify" checklist inside a stage */
+  ul.verify{margin:10px 0;padding-left:0;list-style:none}
+  ul.verify li{position:relative;padding:5px 0 5px 24px;color:var(--dim);font-size:14.5px}
+  ul.verify li:before{content:"\2714";position:absolute;left:0;top:5px;color:var(--vetted);font-weight:800}
+  ul.verify li b{color:var(--text)}
+
+  /* deeplink button */
+  .open{display:inline-flex;align-items:center;gap:8px;margin:10px 0 2px;padding:9px 15px;border-radius:10px;
+    background:var(--accent);color:#06101f;font-weight:700;font-size:14px;text-decoration:none}
+  .open:active{transform:translateY(1px)}
+  .linkline{font-family:var(--mono);font-size:12px;color:var(--faint);margin:8px 0 0;word-break:break-all}
+
+  /* image slot — a render placeholder that keeps the story complete until Franc drops the image in */
+  .shot{background:var(--panel2);border-top:1px solid var(--border-soft);padding:0 0 4px}
+  .shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border-soft)}
+  .pending{display:flex;align-items:center;justify-content:center;text-align:center;min-height:150px;
+    border:1px dashed var(--border);border-radius:12px;margin:14px;background:repeating-linear-gradient(45deg,
+    rgba(255,255,255,.012) 0 12px, transparent 12px 24px);color:var(--faint);font-size:12.5px;padding:20px;line-height:1.5}
+  .pending b{color:var(--dim)}
+  .cap{color:var(--dim);font-size:13.5px;line-height:1.55;text-align:left;margin:10px 16px 14px}
+  .cap strong{color:var(--text);font-weight:650}
+
+  .callout{border-left:3px solid var(--hold);background:rgba(232,184,75,.05);padding:13px 15px;border-radius:0 10px 10px 0;margin:14px 20px}
+  .callout b{color:var(--text)}
+
+  .pair{border:1px solid var(--border);border-radius:18px;background:
+    linear-gradient(180deg, rgba(232,184,75,.04), rgba(56,211,159,.04)); padding:22px 20px;margin:40px 0 0}
+  .pair h3{margin:0 0 8px;font-size:20px;letter-spacing:-.2px}
+  .pair p{margin:8px 0;color:var(--dim);font-size:15px}
+  .pair strong{color:var(--text)}
+  .pair a{color:var(--accent);text-decoration:none}
+
+  footer{color:var(--faint);font-size:12px;margin-top:44px;text-align:center;line-height:1.7}
+  footer a{color:var(--accent);text-decoration:none}
+
+  /* ───────── SPLIT-PANE CONSOLE (desktop ≥900px) ─────────
+     Left = this walkthrough as a scrollable "menu"; right = the live VRX app in an iframe. A stage link loads
+     into the iframe instead of navigating away, so you read + drive side by side. A draggable divider resizes
+     the panes; the width is remembered. BELOW 900px (phones/tablets) the console is single-column: the iframe
+     is hidden and stage links open in a NEW TAB (an iframe is useless on a narrow screen — Franc). */
+  .console{min-height:100dvh}
+  .pane-right, .drag, .console-bar{display:none}       /* hidden until desktop turns the console on */
+
+  @media (min-width:900px){
+    body{overflow:hidden}                               /* the panes scroll, not the page */
+    .console{display:flex;height:100dvh}
+    .pane-left{flex:0 0 var(--leftw, 28%);max-width:72%;min-width:250px;height:100dvh;overflow-y:auto;
+      border-right:1px solid var(--border);
+      scrollbar-width:thin;scrollbar-color:var(--border) transparent}  /* dark, subtle — not the bright OS bar */
+    .pane-left::-webkit-scrollbar{width:8px}
+    .pane-left::-webkit-scrollbar-track{background:transparent}
+    .pane-left::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
+    .pane-left::-webkit-scrollbar-thumb:hover{background:var(--faint)}
+    .pane-left .wrap{max-width:none;padding:28px 20px 80px}
+    /* THIN draggable divider (Franc): a 1px visual line with a wide INVISIBLE hit-area so it's still easy to
+       grab. Horizontal drag anywhere on it resizes the panes; the GRIP handle (below) also slides up/down so
+       it's reachable wherever you've scrolled. The right pane gets all the remaining width. */
+    .drag{display:block;flex:0 0 1px;cursor:col-resize;background:var(--border);
+      position:relative;transition:background .15s}
+    .drag:before{content:"";position:absolute;top:0;bottom:0;left:-5px;right:-5px}  /* fat grab zone */
+    .drag:hover, .drag.dragging{background:var(--accent)}
+    /* the GRIP: a pill handle centered on the line, parked at --gripy (default 50%), slidable up/down */
+    .drag-grip{position:absolute;left:50%;top:var(--gripy, 50%);transform:translate(-50%,-50%);
+      width:7px;height:40px;border-radius:5px;background:var(--faint);opacity:.6;cursor:col-resize;
+      transition:opacity .15s,background .15s;touch-action:none}
+    .drag:hover .drag-grip, .drag.dragging .drag-grip, .drag-grip.griphover{opacity:1;background:var(--accent)}
+    /* the right pane holds ONLY the thin bar + the app iframe; overflow:hidden so the app's OWN scrollbar is
+       the only one (no redundant outer scrollbar — Franc). The iframe fills the rest fully. */
+    .pane-right{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;height:100dvh;background:#000;overflow:hidden}
+    .console-bar{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:7px 12px;
+      background:var(--panel);border-bottom:1px solid var(--border);font-size:12.5px;color:var(--dim)}
+    .console-bar .dot{width:8px;height:8px;border-radius:999px;background:var(--vetted);flex:0 0 auto}
+    .console-bar .bar-url{font-family:var(--mono);color:var(--faint);overflow:hidden;text-overflow:ellipsis;
+      white-space:nowrap;flex:1 1 auto}
+    .console-bar a{color:var(--accent);text-decoration:none;flex:0 0 auto}
+    .pane-right iframe{flex:1 1 auto;display:block;width:100%;height:100%;border:0;background:#05070c}
+    /* on desktop the hero is tall — trim it inside the narrower left pane */
+    .hero img{max-height:150px;object-fit:cover}
+    /* the "open this stage" buttons gain a hint that they load on the right */
+    .open:after{content:" \2192 right";font-weight:600;opacity:.75;font-size:12px}
+  }
+
+  /* on narrow screens keep the original roomy single column */
+  @media (min-width:760px) and (max-width:899px){
+    .wrap{max-width:780px; padding:46px 24px 100px}
+    h1{font-size:40px}
+    .lede{font-size:17.5px}
+    .body-title{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<div class="console">
+<div class="pane-left">
+<div class="wrap">
+
+  <header class="top">
+    <span class="seal">&#10003; VETTED REALTY</span>
+    <div class="kicker">The demo, explained</div>
+    <h1>One deal, every stage.</h1>
+    <p class="lede">The VRX demo isn't a mock-up &mdash; it's the <b>real product</b> running on a world the engine
+    built itself. To prove the whole deal lifecycle works, we planted <b>seven buyers, each frozen at a different
+    moment</b> of a deal: just browsing, mid-chat, held, deposit paid, signed, owned outright, or called off. Click
+    any one below to step straight into that moment and <b>verify the paper trail yourself</b>.</p>
+    <p class="meta">Vetted Realty / VRX &middot; a private, on-chain reservation primitive &middot; demo walkthrough</p>
+  </header>
+
+  <div class="hero">
+    <img src="img/lifecycle/lifecycle-hero.jpg" alt="Happy, diverse home buyers and a friendly agent around a tablet showing a live property availability board">
+    <div class="hero-cap">Seven buyers, frozen at seven moments of a deal &mdash; <strong>step into any one and verify the paper trail yourself</strong>.</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ░░ HONESTY PANEL ░░ -->
+  <div class="honest">
+    <h3>What's real here, and what's sandbox</h3>
+    <p class="sub">The demo runs the genuine product on seeded data. Trust the <b>state</b> &mdash; the only
+    &ldquo;pretend&rdquo; parts are the conveniences that let you explore without a wallet or real money.</p>
+    <div class="two">
+      <div class="col real">
+        <h4>Real (the actual product)</h4>
+        <ul>
+          <li>Every deal's <b>&#10003; Vetted seal</b> &mdash; a tamper-evident hash, real crypto</li>
+          <li>The <b>money ledger</b> &mdash; deposits debit the buyer, pay the developer, log real records</li>
+          <li><b>Reservation documents + draft S&amp;P</b> &mdash; the real paperwork engine</li>
+          <li><b>Privacy</b> &mdash; every real-world id is an opaque hash; no PII, no plaintext terms</li>
+          <li><b>Escrow custody</b> state (when the escrow flag is on) &mdash; the real FSM</li>
+        </ul>
+      </div>
+      <div class="col demo">
+        <h4>Sandbox only (convenience)</h4>
+        <ul>
+          <li>Entering as an account <b>without a wallet</b> (the one-click links)</li>
+          <li><b>$VRX is play-money</b> credit (no real chain settlement yet)</li>
+          <li>Seeded people &amp; deals (synthetic, non-identifiable names)</li>
+          <li>The persona desk-chat prose is <b>scripted</b>, not a live model</li>
+        </ul>
+      </div>
+    </div>
+    <p class="trust">So: <b>trust the state</b> &mdash; seals, money movements, documents, the archive, privacy.
+    Everything the seed built, it built by driving the <b>same code a real user would</b>.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ░░ 1 — BROWSING ░░ -->
+  <div class="step"><span class="step-no">1</span><span class="step-label">The very start</span></div>
+  <section class="body-card">
+    <div class="body-head">
+      <span class="tag tag-hold">No deal yet</span>
+      <div class="body-title">&#128269; Browsing</div>
+      <div class="body-sub">Opened some unit cards &mdash; nothing committed.</div>
+    </div>
+    <div class="body-copy">
+      <p>The buyer is looking: galleries, prices, &ldquo;talk to the desk&rdquo;. There's nothing in
+      <strong>My&nbsp;purchases</strong> yet &mdash; this is the top of the funnel, before any conversation or hold.</p>
+      <ul class="verify">
+        <li>Unit cards with galleries &amp; prices</li>
+        <li><b>Nothing</b> in My purchases &mdash; the honest empty state</li>
+      </ul>
+      <a class="open" href="/?as=persona-browsing.testnet&amp;go=/buyer">Open this stage &#8594;</a>
+      <p class="linkline">/?as=persona-browsing.testnet&amp;go=/buyer</p>
+    </div>
+    <div class="shot">
+      <img src="img/lifecycle/stage-1-browsing.jpg" alt="A person browsing luxury apartment listings on a tablet at home, relaxed and curious">
+    </div>
+  </section>
+
+  <!-- ░░ 2 — CHATTING ░░ -->
+  <div class="step"><span class="step-no">2</span><span class="step-label">A conversation opens</span></div>
+  <section class="body-card">
+    <div class="body-head">
+      <span class="tag tag-hold">No hold yet</span>
+      <div class="body-title">&#128172; Chatting</div>
+      <div class="body-sub">A live desk conversation &mdash; still nothing committed.</div>
+    </div>
+    <div class="body-copy">
+      <p>A real early negotiation with the developer's desk. Read the thread &mdash; it's a genuine back-and-forth
+      (scripted for the demo). No unit is held yet; this is interest turning into intent.</p>
+      <ul class="verify">
+        <li>A readable desk <b>conversation thread</b></li>
+        <li>Still nothing held or paid</li>
+      </ul>
+      <a class="open" href="/?as=persona-chatting.testnet&amp;go=/buyer">Open this stage &#8594;</a>
+      <p class="linkline">/?as=persona-chatting.testnet&amp;go=/buyer</p>
+    </div>
+    <div class="shot">
+      <img src="img/lifecycle/stage-2-chatting.jpg" alt="A buyer chatting with a developer's sales desk on a phone at a cafe, an early conversation">
+    </div>
+  </section>
+
+  <!-- ░░ 3 — HELD ░░ -->
+  <div class="step"><span class="step-no">3</span><span class="step-label">The unit is secured</span></div>
+  <section class="body-card">
+    <div class="body-head">
+      <span class="tag tag-node">&#10003; Sealed</span>
+      <div class="body-title">&#128274; Held &middot; unpaid</div>
+      <div class="body-sub">A firm hold + a draft S&amp;P &mdash; deposit not yet paid.</div>
+    </div>
+    <div class="body-copy">
+      <p>The buyer placed a <strong>firm hold</strong> on a specific unit, and a <strong>draft Sale &amp; Purchase
+      agreement</strong> was issued. This is the first binding-ish step: the unit is off the market for them, the
+      paperwork exists, but no money has moved.</p>
+      <ul class="verify">
+        <li>The <b>reserved</b> badge on the unit</li>
+        <li>The <b>&ldquo;Pay deposit with $VRX&rdquo;</b> button, live</li>
+        <li>The <b>draft S&amp;P</b> to read &mdash; real document, real terms</li>
+      </ul>
+      <a class="open" href="/?as=persona-held.testnet&amp;go=/buyer?view=purchases">Open this stage &#8594;</a>
+      <p class="linkline">/?as=persona-held.testnet&amp;go=/buyer?view=purchases</p>
+    </div>
+    <div class="shot">
+      <img src="img/lifecycle/stage-3-held.jpg" alt="A single apartment unit marked reserved with an amber lock, a draft contract beside it">
+    </div>
+  </section>
+
+  <!-- ░░ 4 — DEPOSIT ░░ -->
+  <div class="step"><span class="step-no">4</span><span class="step-label">Money moves</span></div>
+  <section class="body-card">
+    <div class="body-head">
+      <span class="tag tag-node">&#10003; Settled</span>
+      <div class="body-title">&#128176; Deposit paid</div>
+      <div class="body-sub">Deposit settled in $VRX &mdash; the ledger really moved.</div>
+    </div>
+    <div class="body-copy">
+      <p>The deposit was <strong>paid in $VRX</strong>: the buyer's balance was really debited and the developer was
+      really paid &mdash; a genuine entry in the money ledger (play-money, but real bookkeeping). The S&amp;P is
+      materialized; the next step is the signing date.</p>
+      <ul class="verify">
+        <li>Deposit marked <b>paid</b>, with the amount</li>
+        <li>The <b>S&amp;P materialized</b> from the booking</li>
+        <li>Next step surfaced: <b>signing date</b></li>
+      </ul>
+      <a class="open" href="/?as=persona-deposit.testnet&amp;go=/buyer?view=purchases">Open this stage &#8594;</a>
+      <p class="linkline">/?as=persona-deposit.testnet&amp;go=/buyer?view=purchases</p>
+    </div>
+    <div class="shot">
+      <img src="img/lifecycle/stage-4-deposit.jpg" alt="A deposit payment confirmed with a teal-green checkmark over a ledger, money moving buyer to developer">
+    </div>
+  </section>
+
+  <!-- ░░ 5 — SIGNED ░░ -->
+  <div class="step"><span class="step-no">5</span><span class="step-label">The deal is sealed</span></div>
+  <section class="body-card">
+    <div class="body-head">
+      <span class="tag tag-node">&#10003; Sealed</span>
+      <div class="body-title">&#9997;&#65039; Signed</div>
+      <div class="body-sub">Deposit paid + signing date VRX-approved.</div>
+    </div>
+    <div class="body-copy">
+      <p>Deposit paid <strong>and</strong> the reservation's signing date <strong>VRX-approved</strong>. The deal now
+      reads fully progressed and sealed &mdash; the record is locked and tamper-evident.</p>
+      <ul class="verify">
+        <li>The <b>approved signing date</b> on the reservation</li>
+        <li>The <b>&#10003; Vetted seal</b> &mdash; unaltered since signing</li>
+      </ul>
+      <a class="open" href="/?as=persona-signed.testnet&amp;go=/buyer?view=purchases">Open this stage &#8594;</a>
+      <p class="linkline">/?as=persona-signed.testnet&amp;go=/buyer?view=purchases</p>
+    </div>
+    <div class="shot">
+      <img src="img/lifecycle/stage-5-signed.jpg" alt="A signed sale agreement with a glowing teal-green verification seal, tamper-evident and approved">
+    </div>
+  </section>
+
+  <!-- ░░ 6 — OWNER ░░ -->
+  <div class="step"><span class="step-no">6</span><span class="step-label">Paid in full</span></div>
+  <section class="body-card">
+    <div class="body-head">
+      <span class="tag tag-btc">The forward arc</span>
+      <div class="body-title">&#127968; Owner &middot; paid 100%</div>
+      <div class="body-sub">Deposit + all instalments &mdash; the unit is owned.</div>
+    </div>
+    <div class="body-copy">
+      <p>Every instalment logged &mdash; <strong>paid in full</strong>. The buyer now effectively <strong>owns</strong>
+      the unit. Their chat even asks &ldquo;can I list it for rent?&rdquo; &mdash; the first glimpse of the
+      <strong>forward arc</strong>, where an owned unit can be re-listed for rent or resale and VRX becomes a lifecycle
+      registry, not a one-shot sales tool.</p>
+      <ul class="verify">
+        <li>The <b>completed ledger</b> &mdash; paid-to-date meets the price</li>
+        <li>The <b>sealed, owned</b> deal</li>
+        <li>The forward-arc hint in their conversation</li>
+      </ul>
+      <a class="open" href="/?as=persona-owner.testnet&amp;go=/buyer?view=purchases">Open this stage &#8594;</a>
+      <p class="linkline">/?as=persona-owner.testnet&amp;go=/buyer?view=purchases</p>
+    </div>
+    <div class="shot">
+      <img src="img/lifecycle/stage-6-owner.jpg" alt="A happy new owner holding keys outside their apartment, a fully-paid ledger beside them, a hint of a re-list tag">
+    </div>
+  </section>
+
+  <!-- ░░ 7 — CALLED OFF ░░ -->
+  <div class="step"><span class="step-no off">7</span><span class="step-label">A deal that fell through</span></div>
+  <section class="body-card">
+    <div class="body-head">
+      <span class="tag tag-warn">Archived</span>
+      <div class="body-title">&#128230; Called off</div>
+      <div class="body-sub">Reached held/paid, then lapsed &mdash; and the unit was released.</div>
+    </div>
+    <div class="body-copy">
+      <p>Not every deal closes &mdash; and the honest system shows that too. This one reached a hold, then
+      <strong>lapsed</strong>. It's archived (collapsed, sealed, outcome-named) and the unit was <strong>released</strong>
+      back to availability. The record stays, truthfully, as history.</p>
+      <ul class="verify">
+        <li>The <b>Past deals</b> archive &mdash; collapsed, sealed, named by outcome</li>
+        <li>The unit <b>back to available</b> &mdash; nothing silently stuck</li>
+      </ul>
+      <a class="open" href="/?as=persona-calledoff.testnet&amp;go=/buyer?view=purchases">Open this stage &#8594;</a>
+      <p class="linkline">/?as=persona-calledoff.testnet&amp;go=/buyer?view=purchases</p>
+    </div>
+    <div class="shot">
+      <img src="img/lifecycle/stage-7-calledoff.jpg" alt="A contract gently archived into a folder with a soft red outline, the unit returning to available with a green dot">
+    </div>
+  </section>
+
+  <div class="callout">
+    <b>The great demo path:</b> open stages <b>3 &#8594; 4 &#8594; 5 &#8594; 6</b> in order to watch one deal walk
+    from held &#8594; paid &#8594; signed &#8594; owned. Then stage <b>7</b> for how a deal that falls through is
+    handled honestly.
+  </div>
+
+  <!-- ░░ BOTH SIDES ░░ -->
+  <div class="pair">
+    <h3>See the same deal from the other side</h3>
+    <p>Every buyer deal above is a buyer&harr;developer deal &mdash; so the <strong>developer</strong> sees it from
+    the seller's desk. Open a persona on one tab and the developer on another: the <strong>same deal</strong>, two
+    vantage points, one shared truth.</p>
+    <p><a href="/?as=vvv-dev-01.testnet&amp;go=/node&amp;role=developer">Open the developer desk &#8594;</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/?as=a global agency-th.testnet&amp;go=/agency&amp;role=agency">Open an agency &#8594;</a></p>
+    <p style="color:var(--faint);font-size:13px;margin-top:10px">The developer sees the booking queue (awaiting &#8594;
+    held &#8594; history), the payment ledger (who paid, variance), and the on-chain token ledger. The agency sees its
+    agents' deals and its commission agreements.</p>
+  </div>
+
+  <footer>
+    VRX &middot; Vetted Realty &mdash; a private, on-chain reservation primitive.<br>
+    Questions? <a href="mailto:vrx@vettedrealty.com">vrx@vettedrealty.com</a>
+  </footer>
+
+</div><!-- /.wrap -->
+</div><!-- /.pane-left -->
+
+<div class="drag" id="drag" role="separator" aria-label="Resize panes — drag left/right; the grip slides up/down">
+  <span class="drag-grip" id="dragGrip" title="Drag left/right to resize &middot; drag up/down to reposition this grip"></span>
+</div>
+
+<div class="pane-right">
+  <div class="console-bar">
+    <span class="dot"></span>
+    <span>Live VRX &middot; <span class="bar-url" id="barUrl">pick a stage on the left</span></span>
+    <a id="barOpen" href="/" target="_blank" rel="noopener">open in new tab &#8599;</a>
+  </div>
+  <iframe id="appFrame" title="Live VRX app" src="about:blank" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+</div><!-- /.console -->
+
+<script>
+(function(){
+  // SPLIT-PANE CONSOLE (desktop ≥900px). On narrower screens this all no-ops and the stage links behave as
+  // plain links that open in a new tab (set below), because an iframe is useless on a phone (Franc).
+  var mq = window.matchMedia('(min-width: 900px)');
+
+  // This page is served by the VRX app itself (portal/public/, SAME ORIGIN as the app), so app links ("/?as=…")
+  // resolve directly — no cross-origin base needed. appUrl is a pass-through kept as a single seam in case the
+  // page is ever hosted off-origin again (then prefix a base here).
+  function appUrl(href){ return href; }
+
+  // ---- stage links: desktop → load into the iframe; mobile → open a new tab ----
+  var frame = document.getElementById('appFrame');
+  var barUrl = document.getElementById('barUrl');
+  var barOpen = document.getElementById('barOpen');
+  // Every in-app link on the page (the "Open this stage" buttons + the developer/agency links). They all point
+  // at "/?as=…" or "/…" — same-origin app routes.
+  var links = document.querySelectorAll('a[href^="/?"], a.open, .pair a[href^="/"]');
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var href = a.getAttribute('href');
+      if(!mq.matches){ a.href = appUrl(href); a.target = '_blank'; a.rel = 'noopener'; return; } // phone: new tab on the app
+      e.preventDefault();
+      var full = appUrl(href);
+      if(frame) frame.src = full;
+      if(barUrl) barUrl.textContent = href;
+      if(barOpen) barOpen.href = full;
+      if(frame) frame.scrollIntoView({block:'nearest'});
+    });
+  });
+
+  // Hide the APP's OWN scrollbar inside the iframe (Franc: no visible scrollbar on the right). The page is
+  // same-origin with the app, so we can inject a tiny style into the framed document on each load. Scroll
+  // still works (wheel/touch/keys) — only the visible bar is hidden, and ONLY inside this console embed; the
+  // app elsewhere is untouched. Wrapped in try/catch so a cross-origin or timing hiccup fails silently.
+  if(frame){
+    frame.addEventListener('load', function(){
+      try{
+        var doc = frame.contentDocument;
+        if(!doc) return;
+        if(doc.getElementById('vrx-console-hidebar')) return;
+        var st = doc.createElement('style');
+        st.id = 'vrx-console-hidebar';
+        // Make the scrollbar INVISIBLE but keep its WIDTH reserved, so the app's layout does NOT reflow to the
+        // very edge (that reflow clipped the top-right gear — Franc). Transparent track + thumb = no visible
+        // bar, no layout shift. (Firefox has no transparent-but-sized option, so there we leave the thin bar.)
+        st.textContent = '::-webkit-scrollbar{width:10px;height:10px;background:transparent}' +
+                         '::-webkit-scrollbar-thumb{background:transparent}' +
+                         '::-webkit-scrollbar-track{background:transparent}';
+        doc.head.appendChild(st);
+      }catch(_){ /* cross-origin / not ready — leave the native bar */ }
+    });
+  }
+
+  // Point the iframe + "open in new tab" at the app's home on load (desktop). On mobile the iframe is hidden.
+  if(mq.matches && frame){ frame.src = appUrl('/'); }
+  if(barOpen){ barOpen.href = appUrl('/'); }
+
+  // ---- draggable divider to resize the left pane; width remembered ----
+  var drag = document.getElementById('drag');
+  var grip = document.getElementById('dragGrip');
+  var KEY = 'vrx.console.leftw';
+  var GKEY = 'vrx.console.gripy';
+  try { var saved = localStorage.getItem(KEY); if(saved) document.documentElement.style.setProperty('--leftw', saved); } catch(e){}
+  try { var sg = localStorage.getItem(GKEY); if(sg) document.documentElement.style.setProperty('--gripy', sg); } catch(e){}
+  var dragging = false;
+  function onMoveX(clientX){
+    var w = Math.max(250, Math.min(clientX, window.innerWidth * 0.72));
+    var pct = (w / window.innerWidth * 100).toFixed(1) + '%';
+    document.documentElement.style.setProperty('--leftw', pct);
+  }
+  function onMoveY(clientY){
+    // slide the grip vertically within the viewport (8%..92% so it never clips the edges)
+    var pct = Math.max(8, Math.min(clientY / window.innerHeight * 100, 92)).toFixed(1) + '%';
+    document.documentElement.style.setProperty('--gripy', pct);
+  }
+  if(drag){
+    drag.addEventListener('pointerdown', function(e){
+      if(!mq.matches) return;
+      dragging = true; drag.classList.add('dragging');
+      try{ drag.setPointerCapture(e.pointerId); }catch(_){}
+    });
+    // Horizontal motion resizes the panes; vertical motion repositions the grip. Both happen from the same
+    // drag (Franc: "draggable also horizontally") — move the grip to the cursor height as you drag.
+    drag.addEventListener('pointermove', function(e){ if(dragging){ onMoveX(e.clientX); onMoveY(e.clientY); } });
+    drag.addEventListener('pointerup', function(e){
+      if(!dragging) return;
+      dragging = false; drag.classList.remove('dragging');
+      try{
+        var cs = getComputedStyle(document.documentElement);
+        localStorage.setItem(KEY, cs.getPropertyValue('--leftw').trim());
+        localStorage.setItem(GKEY, cs.getPropertyValue('--gripy').trim());
+      }catch(_){}
+      try{ drag.releasePointerCapture(e.pointerId); }catch(_){}
+    });
+  }
+})();
+</script>
+</body>
+</html>

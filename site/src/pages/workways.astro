@@ -1,0 +1,210 @@
+---
+import Layout from "../layouts/Layout.astro";
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, ""); // "/vrx"
+
+// What it DOES for you — outcome-level, deliberately not the mechanism (staged disclosure: the
+// "how" lives behind a conversation, not on an open page an agent could reconstruct from).
+const pillars = [
+  {
+    name: "It remembers the whole project",
+    body: "Close the session, open a new one next week — it picks up mid-stride, with the full history of what was done and why. No re-explaining.",
+  },
+  {
+    name: "Its memory grows without slowing down",
+    body: "It accumulates what it learns about your project over months and stays just as fast on day 180 as on day 1. Long builds don't become a drag.",
+  },
+  {
+    name: "It finds what it knows, privately",
+    body: "It can recall the right prior decision even when you don't remember where it was — and it does this on your machine. Your project doesn't leave your control.",
+  },
+  {
+    name: "It stays sharp on big jobs",
+    body: "Large investigations don't clog it up. It can take on work far bigger than it looks like it should be able to, and keep its focus clear while doing it.",
+  },
+];
+
+// How it feels to use — the honest promises.
+const promises = [
+  ["It remembers across sessions.", "No re-explaining the project every morning. It reads a few files and knows where things stand."],
+  ["It's honest by design.", "The whole system depends on its notes being true — so it's held to a hard rule: no invented facts, no pretending something works. If a test fails, it tells you."],
+  ["It gets better at working with you.", "Feedback you give once becomes a permanent habit — written into its operating rules, not forgotten by morning."],
+  ["It's lightweight.", "Files and habits, not a heavyweight framework. Model-agnostic in spirit. It drops into a project and gets out of the way."],
+];
+---
+<Layout
+  title="Workways — give your AI coding agent a memory, a routine, and a conscience"
+  description="Workways is a discipline for working with an AI coding agent over a long project. Built and proven on a real six-month build."
+  noindex={true}
+>
+  <!-- HERO -->
+  <section style="padding-top:48px;">
+    <div class="wrap">
+      <p class="eyebrow">Workways</p>
+      <h1 style="font-size:clamp(2rem,6vw,3.1rem);max-width:900px;line-height:1.1;">
+        Give your AI coding agent a memory, a routine, and a conscience.
+      </h1>
+      <p class="lead" style="max-width:760px;margin-top:18px;">
+        Working with an AI assistant is magical for an hour and frustrating for a month. It forgets.
+        Every new session you re-explain the project, re-establish the conventions, re-discover the same
+        traps. <strong>Workways is the layer that fixes that</strong> — a small set of files and habits
+        you drop into any project, so your assistant behaves like a colleague who's been on the team for
+        months. Because, in a real sense, it has.
+      </p>
+      <p style="margin-top:26px;">
+        <a class="btn btn-primary" href="#how">See how it works</a>
+        &nbsp;
+        <a href="#contact-ww">Get early access →</a>
+      </p>
+      <p style="margin-top:20px;color:var(--faint);font-size:0.9rem;max-width:760px;">
+        Not a thought experiment. Workways has run continuously on a real, shipping build for over six
+        months — accumulating hundreds of project memories while staying fast and honest.
+      </p>
+
+      <!-- Credibility strip — numbers we can stand behind (VRX, the flagship build) -->
+      <div class="grid cols-4" style="margin-top:30px;gap:14px;max-width:820px;">
+        <div class="stat"><span class="stat-n">6 mo</span><span class="stat-l">continuous memory, session to session</span></div>
+        <div class="stat"><span class="stat-n">400+</span><span class="stat-l">working sessions on one build</span></div>
+        <div class="stat"><span class="stat-n">350+</span><span class="stat-l">curated project memories, still fast</span></div>
+        <div class="stat"><span class="stat-n">0</span><span class="stat-l">tolerance for a false note in the record</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM → THE IDEA -->
+  <section style="padding-top:40px;">
+    <div class="wrap">
+      <h2>The problem it solves</h2>
+      <p class="lead" style="max-width:760px;">
+        An AI session has no memory of its own. Close the window and it's a blank slate — so
+        <em>you</em> become its memory, and that doesn't scale. Workways is a disciplined way of working
+        that gives the agent a durable memory, a steady routine, and a standard of honesty — so it keeps
+        its understanding of your project across every session.
+      </p>
+      <p style="max-width:760px;">
+        The result: any fresh session continues exactly where the last one stopped — what was done, why,
+        what's broken, and what's next — without you re-briefing it.
+      </p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS — the four pillars -->
+  <section id="how" style="padding-top:40px;">
+    <div class="wrap">
+      <h2>What it gives you</h2>
+      <p class="lead" style="max-width:760px;">Four things you feel from the first week — a colleague
+        that remembers, scales, stays private, and keeps its focus.</p>
+      <div class="grid cols-2" style="margin-top:24px;gap:18px;">
+        {pillars.map((p) => (
+          <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:20px 22px;">
+            <h3 style="margin-top:0;color:var(--accent);font-size:1.1rem;">{p.name}</h3>
+            <p style="margin-bottom:0;">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- THE MEMORY SYSTEM — the proof point -->
+  <section style="padding-top:40px;">
+    <div class="wrap">
+      <h2>The memory system, in real numbers</h2>
+      <p class="lead" style="max-width:760px;">
+        The quietly remarkable part — because it has now run for six months and still works.
+      </p>
+      <div class="grid cols-2" style="margin-top:20px;">
+        <div>
+          <ul class="ticks">
+            <li><strong>Hundreds of memories, still fast.</strong> It accumulates what it learns and stays quick to load — the per-session cost doesn't balloon as the project ages.</li>
+            <li><strong>Found by meaning, kept private.</strong> It recalls the right memory by what it means, not just its name — and does it on your machine.</li>
+            <li><strong>Curated, not hoarded.</strong> Wrong memories get corrected or dropped. What it remembers stays true, and is re-checked before it's trusted again.</li>
+          </ul>
+        </div>
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;">
+          <p style="margin-top:0;color:var(--dim);font-size:0.85rem;letter-spacing:0.04em;text-transform:uppercase;">On one real project</p>
+          <p style="font-size:2.4rem;font-weight:700;color:var(--accent);margin:4px 0 0;">6 months</p>
+          <p style="margin:0 0 18px;color:var(--faint);">of continuous memory, session to session</p>
+          <p style="font-size:2.4rem;font-weight:700;color:var(--accent);margin:4px 0 0;">hundreds</p>
+          <p style="margin:0;color:var(--faint);">of individual memories — still fast, still usable</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT FEELS -->
+  <section style="padding-top:40px;">
+    <div class="wrap">
+      <h2>What you actually get</h2>
+      <div class="grid cols-2" style="margin-top:20px;gap:18px;">
+        {promises.map(([head, body]) => (
+          <div>
+            <h3 style="color:var(--accent);font-size:1.05rem;margin-bottom:6px;">{head}</h3>
+            <p style="margin-top:0;">{body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section style="padding-top:40px;">
+    <div class="wrap">
+      <h2>Who it's for</h2>
+      <p class="lead" style="max-width:760px;">
+        Creative coders and founders building something real over weeks and months — anyone who's felt
+        the gap between <em>"AI is amazing at a snippet"</em> and <em>"AI is exhausting over a whole
+        project."</em> Workways is the layer that closes that gap.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHAT SHIPS -->
+  <section style="padding-top:40px;">
+    <div class="wrap">
+      <h2>What ships</h2>
+      <p style="max-width:760px;">
+        The system is packaged as an editor extension that seeds a new project with the whole scaffold
+        in one step — the operating manual, the logs, the memory store, and an optional local
+        semantic-recall service — plus the working persona that carries the discipline. One command, and
+        your next project starts with a colleague instead of a blank slate.
+      </p>
+      <p style="margin-top:18px;">
+        <a class="btn" href="https://gozk.org/workways" style="border:1px solid var(--accent);color:var(--accent);">Get the Workways extension →</a>
+      </p>
+      <p style="max-width:760px;color:var(--faint);font-size:0.9rem;margin-top:18px;">
+        Honest note: the system is in active daily use on a real build today. The "available to everyone"
+        release is the next step — not a shipped fact yet. If you want in early, say so below.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact-ww" style="padding-top:40px;padding-bottom:56px;">
+    <div class="wrap">
+      <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:26px;">
+        <h2 style="margin-top:0;">Want early access?</h2>
+        <p style="max-width:680px;">
+          Workways grew out of building <a href={`${BASE}/`}>VRX</a> — a real product, over real months.
+          If you're building something long and want your AI to remember it, get in touch.
+        </p>
+        <p style="margin-bottom:0;">
+          <a class="btn btn-primary" href="mailto:vrx@vettedrealty.com?subject=Workways%20early%20access">Email us</a>
+          &nbsp;
+          <a href={`${BASE}/`}>← See VRX, built this way</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .grid.cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 14px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .stat-n { font-size: 1.7rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .stat-l { font-size: 0.82rem; color: var(--faint); }
+  @media (max-width: 760px) {
+    .grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
